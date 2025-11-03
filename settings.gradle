@@ -1,0 +1,11 @@
+pluginManagement {
+	plugins {
+		id 'com.google.protobuf' version getProperty('protobufPluginVersion')
+		id 'io.github.gradle-nexus.publish-plugin' version getProperty('nexusPublishPluginVersion')
+	}
+	
+	repositories {
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
