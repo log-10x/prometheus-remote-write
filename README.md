@@ -112,18 +112,6 @@ Generate protobuf classes and build the library:
 ./gradlew clean build generateProto
 ```
 
-Run tests:
-
-```bash
-./gradlew test
-```
-
-Build without tests:
-
-```bash
-./gradlew clean build -x test
-```
-
 ### Generated Files
 
 Generated Java classes are located at:
@@ -134,35 +122,6 @@ build/generated/source/proto/main/java/com/log10x/prometheus/remotewrite/
 The built JAR files can be found at:
 ```
 build/libs/
-```
-
-## Local Development
-
-### Testing with Maven Local
-
-To install this library to your local Maven repository for testing with other projects:
-
-```bash
-./gradlew publishToMavenLocal
-```
-
-The library will be available at `~/.m2/repository` and can be used by other local projects.
-
-### Local Publishing Credentials (Optional)
-
-If you need to test the full publishing flow locally, add your credentials to `~/.gradle/gradle.properties`:
-
-```properties
-ossrhUsername=your-username
-ossrhPassword=your-token
-
-signingKey=-----BEGIN PGP PRIVATE KEY BLOCK-----\n...\n-----END PGP PRIVATE KEY BLOCK-----
-signingPassword=your-passphrase
-```
-
-**Note:** Export your GPG key in ASCII format with newlines as `\n`:
-```bash
-gpg --export-secret-keys --armor YOUR_KEY_ID | awk '{printf "%s\\n", $0}'
 ```
 
 ## Protocol Specification
@@ -176,10 +135,6 @@ The protocol uses Protocol Buffers for efficient serialization and is typically 
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
 ## Maintainer
 
 Maintained by [Dor Levi](https://github.com/dor-levi) at Log10x Inc.
@@ -189,4 +144,3 @@ Maintained by [Dor Levi](https://github.com/dor-levi) at Log10x Inc.
 - [GitHub Repository](https://github.com/log-10x/prometheus-remote-write)
 - [Prometheus Documentation](https://prometheus.io/docs/)
 - [Remote Write Specification](https://prometheus.io/docs/concepts/remote_write_spec/)
-
