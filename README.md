@@ -1,5 +1,9 @@
 # Prometheus Remote Write Protocol
 
+[![Maven Central](https://img.shields.io/maven-central/v/com.log10x/prometheus-remote-write.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.log10x/prometheus-remote-write)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Java Version](https://img.shields.io/badge/Java-11%2B-blue)](https://openjdk.org/)
+
 A lightweight Java library providing Protocol Buffer definitions for the [Prometheus Remote Write API specification](https://prometheus.io/docs/concepts/remote_write_spec/).
 
 This library contains only the Java protobuf classes needed to serialize and deserialize Prometheus Remote Write protocol messages, making it ideal for applications that need to interact with Prometheus remote write endpoints.
