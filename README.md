@@ -21,14 +21,14 @@ A Java library that reads and writes [Prometheus Remote Write](https://prometheu
 <dependency>
     <groupId>com.log10x</groupId>
     <artifactId>prometheus-remote-write</artifactId>
-    <version>0.1.0-alpha</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```gradle
-implementation 'com.log10x:prometheus-remote-write:0.1.0-alpha'
+implementation 'com.log10x:prometheus-remote-write:0.9.0'
 ```
 
 ## Usage
