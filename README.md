@@ -4,16 +4,14 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Java Version](https://img.shields.io/badge/Java-11%2B-blue)](https://openjdk.org/)
 
-A lightweight Java library providing Protocol Buffer definitions for the [Prometheus Remote Write API specification](https://prometheus.io/docs/concepts/remote_write_spec/).
-
-This library contains only the Java protobuf classes needed to serialize and deserialize Prometheus Remote Write protocol messages, making it ideal for applications that need to interact with Prometheus remote write endpoints.
+A Java library that reads and writes [Prometheus Remote Write](https://prometheus.io/docs/concepts/remote_write_spec/) messages. It contains the generated Protocol Buffer classes.
 
 ## Features
 
-- ✅ Protocol Buffer definitions for Prometheus Remote Write v1
-- ✅ Minimal dependencies (only `protobuf-java`)
-- ✅ Java 11+ compatible
-- ✅ Auto-generated from official Prometheus protocol specification
+- Protocol Buffer definitions for Prometheus Remote Write v1
+- One dependency: `protobuf-java`
+- Java 11 or newer
+- Generated from the official Prometheus protocol specification
 
 ## Installation
 
@@ -23,14 +21,14 @@ This library contains only the Java protobuf classes needed to serialize and des
 <dependency>
     <groupId>com.log10x</groupId>
     <artifactId>prometheus-remote-write</artifactId>
-    <version>0.1.0-alpha</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```gradle
-implementation 'com.log10x:prometheus-remote-write:0.1.0-alpha'
+implementation 'com.log10x:prometheus-remote-write:0.9.0'
 ```
 
 ## Usage
@@ -80,6 +78,8 @@ WriteRequest writeRequest = WriteRequest.newBuilder()
 byte[] payload = writeRequest.toByteArray();
 ```
 
+Remote Write payloads are typically sent over HTTP with Snappy compression.
+
 ### Example: Parsing a Write Request
 
 ```java
@@ -106,7 +106,6 @@ for (TimeSeries ts : request.getTimeseriesList()) {
 ### Prerequisites
 
 - JDK 11 or higher
-- No IDE required (build is command-line only)
 
 ### Build Commands
 
@@ -128,23 +127,10 @@ The built JAR files can be found at:
 build/libs/
 ```
 
-## Protocol Specification
-
-This library implements the Prometheus Remote Write protocol as documented at:
-https://prometheus.io/docs/concepts/remote_write_spec/
-
-The protocol uses Protocol Buffers for efficient serialization and is typically sent over HTTP with Snappy compression.
-
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
 
 ## Maintainer
 
-Maintained by [Dor Levi](https://github.com/dor-levi) at Log10x Inc.
-
-## Links
-
-- [GitHub Repository](https://github.com/log-10x/prometheus-remote-write)
-- [Prometheus Documentation](https://prometheus.io/docs/)
-- [Remote Write Specification](https://prometheus.io/docs/concepts/remote_write_spec/)
+Maintained by Log10x Inc.
